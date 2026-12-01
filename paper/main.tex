@@ -1,0 +1,55 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5><6><7><8> cmr8 <9> cmr9 <10><10.95> cmr10 <12><14.4><17.28><20.74><24.88> cmr12}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Exact counting of labeled graphs of bounded vertex cover}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+We give a deterministic exact algorithm for counting simple labeled graphs with vertex cover number at most $k$ in $2^{O(k^2)}n^{O(1)}$ bit time. A greedy matchable set confines the minimum covers to at most $2k$ roles, and a label-scan dynamic program counts each graph once.
+\end{abstract}
+\maketitle
+\section{Exact counting by vertex-cover number}
+
+Given nonnegative integers \(n,k\), count the simple graphs on the fixed label set \([n]\) that have a vertex cover of size at most \(k\). Hébert-Johnson develops a \(k^{O(k^2)}n^3\) arithmetic-operation algorithm and asks whether \(2^{O(k^2)}n^{O(1)}\) time is possible \cite[Sections~4.4 and~5.3]{source}.
+
+\begin{theorem}
+The count can be computed deterministically and exactly in \(2^{O(k^2)}n^{O(1)}\) bit time for \(n\ge 1\). The empty graph on zero vertices is handled separately.
+\end{theorem}
+
+\begin{proof}
+First fix any cover \(S\) of a graph \(G\), and write \(I=V(G)\setminus S\). Scan \(I\) in order of increasing labels. Accept a vertex precisely when the previously accepted vertices together with it can be saturated by a matching into \(S\). Write \(M\) for the accepted set. A matching saturating \(M\) is maximum in the bipartite graph between \(I\) and \(S\). In fact an augmenting path from a rejected vertex would give a matching saturating that vertex and all of \(M\), contradicting rejection by restriction to the accepted prefix at that time.
+
+\emph{All minimum covers lie in \(S\cup M\).}
+Fix \(b\in I\setminus M\) and traverse alternating paths beginning at \(b\). Move from right to left along unmatched edges and from left to right along matched edges. Let \(R\subset I\) and \(T\subset S\) be the reached sets. A reached left vertex is matched, since an unmatched one gives an augmenting path. Its matched partner belongs to \(R\). Conversely, the matched neighbor of a reached matched right vertex appears earlier on its alternating path. Consequently \(N_G(R)=T\). If a minimum cover \(C\) contains \(b\), replace \(C\cap R\) by all of \(T\). All edges remain covered. Every newly added vertex \(t\in T\setminus C\) has a distinct matched partner in \(C\cap R\), different from \(b\). This decreases cardinality and contradicts minimality. The argument is a strict crown exchange of the type used in \cite{crown}.
+
+\emph{The canonical core.}
+For each graph select the lexicographically first minimum cover \(S\), comparing increasing lists of labels, and choose its greedy basis \(M\) as above. Enumerate \(s=|S|\le\min(k,n)\), \(r=|M|\le\min(s,n-s)\), the role words interleaving the \(S\)- and \(M\)-roles, and all edge patterns on the ordered \(s+r\) core roles with no edges internal to \(M\). Discard patterns where \(M\) is unmatchable into \(S\). If it is matchable, each intended \(M\)-role can be accepted when encountered. At each prefix of the \(M\)-roles, precompute all subsets \(A\subseteq S\) such that the prefix together with a vertex adjacent exactly to \(A\) is unmatchable in the core bipartite graph. These are the allowable exterior neighborhoods at that prefix.
+
+\emph{Counting the label assignments.}
+Scan labels \(1,\ldots,n\). Store a count for each pair \((j,W)\), with \(j\) the number of core roles filled and \(W\subseteq S\) the union of all assigned exterior neighborhoods. Initialize at \((0,\varnothing)\). The next label may fill the next core role and leave \(W\) unchanged. Alternatively it may take any allowable exterior neighborhood \(A\) at the current prefix, replacing \(W\) by \(W\cup A\). Count each allowed neighborhood as its own transition. The prefix tests give exactly the desired greedy acceptances and rejections. Demand all core roles filled at the end.
+
+In each terminal state, \(C\subseteq S\cup M\) is a cover precisely when it covers the guessed core edges and contains \(W\). By the preceding exchange this family contains every minimum cover even when the guessed \(S\) fails to be minimum. Exhaust all subsets of the core to determine whether \(S\) is the smallest and, at that size, the lexicographically first. Relative labels in the role word suffice for the comparison. Keep the state's count exactly when it passes this test. Each retained computation specifies one graph together with its uniquely determined \(S\), \(M\) and role word. Conversely every graph with cover size at most \(k\) supplies one such computation. The \(s=r=0\) instance counts the edgeless graph.
+
+There are at most \((k+1)^2 2^{2k}2^{\binom{2k}{2}}\) choices of core data. Each uses a polynomial-in-\(k\) matching test for at most \((r+1)2^s\) neighborhoods. With direct transitions the scan uses \(O(n(s+r+1)4^s)\) additions. Testing the terminal states uses at most \(2^s 2^{s+r}\) subset checks. Counts have \(O(n^2)\) bits, because a single fixed-core path chooses at most \(n\) labels or neighborhoods of size at most \(n\) and its labeled graph is recovered uniquely from those choices. These bounds give the stated bit complexity.
+\end{proof}
+
+\section{A worked exchange}
+
+Suppose \(S=\{s_1,s_2\}\), \(M=\{m_1,m_2\}\), \(s_i\) is matched to \(m_i\), and an unmatched exterior vertex \(b\) is joined to both \(s_1\) and \(s_2\). The alternating search from \(b\) reaches the entire displayed \(I\)-side. A cover containing \(b\) must contain \(m_i\) for each missing \(s_i\). Inserting both \(s_i\) and removing the reached \(I\)-vertices from the cover reduces its size. An isolated exterior vertex is excluded by the same argument with \(T=\varnothing\).
+
+The algorithm improves the parameter dependence of an existing graph counting result. A separate question in the dissertation concerns subquadratic dependence on \(n\).
+
+\section*{Verification and disclosure}
+The manuscript is a private candidate with AI-assisted preparation. The director's first mathematical pass and literature comparison are included with the source. The Lean file checks the exterior-neighborhood-union covering equivalence and the strict exchange arithmetic. Finite replays serve as diagnostics. External peer review remains pending.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

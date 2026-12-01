@@ -1,0 +1,2 @@
+'newCoverStrictlySmaller' depends on axioms: [propext, Quot.sound]
+'coverExteriorThroughUnion' does not depend on any axioms

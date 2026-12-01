@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the manuscript using these details."
+title: "Exact counting of labeled graphs of bounded vertex cover"
+type: software
+authors:
+  - name: DannyExperiments
+preferred-citation:
+  type: article
+  title: "Exact counting of labeled graphs of bounded vertex cover"
+  authors:
+    - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/exact-vertex-cover-graph-count"
