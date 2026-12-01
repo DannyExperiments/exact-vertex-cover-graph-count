@@ -46,7 +46,7 @@ There are at most \((k+1)^2 2^{2k}2^{\binom{2k}{2}}\) choices of core data. Each
 
 Suppose \(S=\{s_1,s_2\}\), \(M=\{m_1,m_2\}\), \(s_i\) is matched to \(m_i\), and an unmatched exterior vertex \(b\) is joined to both \(s_1\) and \(s_2\). The alternating search from \(b\) reaches the entire displayed \(I\)-side. A cover containing \(b\) must contain \(m_i\) for each missing \(s_i\). Inserting both \(s_i\) and removing the reached \(I\)-vertices from the cover reduces its size. An isolated exterior vertex is excluded by the same argument with \(T=\varnothing\).
 
-The algorithm improves the parameter dependence of an existing graph counting result. A separate question in the dissertation concerns subquadratic dependence on \(n\).
+The algorithm improves the parameter dependence of an existing graph counting result. The separate question of a \(2^{o(n^2)}\)-time algorithm for unrestricted \(k\) remains open here.
 
 \section*{Verification and disclosure}
 The manuscript is a private candidate with AI-assisted preparation. The director's first mathematical pass and literature comparison are included with the source. The Lean file checks the exterior-neighborhood-union covering equivalence and the strict exchange arithmetic. Finite replays serve as diagnostics. External peer review remains pending.
